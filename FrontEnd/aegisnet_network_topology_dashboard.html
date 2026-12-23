@@ -1,0 +1,1374 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisNet — Network Topology Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* ==========================================================================
+   AegisNet Design System — Standard CSS Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Surfaces & Neutrals */
+  --color-surface: #081425;
+  --color-surface-lowest: #040E1F;
+  --color-surface-low: #111C2D;
+  --color-surface-container: #152031;
+  --color-surface-high: #1F2A3C;
+  --color-surface-highest: #2A3548;
+  --color-surface-bright: #2F3A4C;
+
+  /* Text & Outlines */
+  --color-on-surface: #D8E3FB;
+  --color-on-surface-variant: #BBC9CF;
+  --color-outline: #859398;
+  --color-outline-variant: #3C494E;
+
+  /* Primary (Electric Blue) */
+  --color-primary: #A8E8FF;
+  --color-on-primary: #003642;
+  --color-primary-container: #00D4FF;
+  --color-on-primary-container: #003642;
+
+  /* Secure / Secondary (Emerald Green) */
+  --color-secure: #4EDEA3;
+  --color-on-secure: #003824;
+  --color-secure-container: #005236;
+  --color-on-secure-container: #6FFBBE;
+
+  /* Warning */
+  --color-warning: #FFB95F;
+  --color-on-warning: #472A00;
+  --color-warning-container: #653E00;
+  --color-on-warning-container: #FFDDB8;
+
+  /* Error / Critical */
+  --color-error: #FFB3AD;
+  --color-on-error: #68000A;
+  --color-error-container: #930013;
+  --color-on-error-container: #FFDAD7;
+
+  /* Typography */
+  --font-headline: "Alatsi", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Spacing */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-gap: 40px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-default: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-state: 100ms ease-out;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Typography Roles */
+.display-lg {
+  font-family: var(--font-headline);
+  font-size: 40px;
+  line-height: 46px;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+}
+
+.headline-lg {
+  font-family: var(--font-headline);
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 400;
+}
+
+.headline-md {
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.title-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.title-md {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.label-lg {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.label-md {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+
+.mono-lg {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.mono-md {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Color Helpers */
+.text-primary { color: var(--color-primary); }
+.text-primary-container { color: var(--color-primary-container); }
+.text-secure { color: var(--color-secure); }
+.text-warning { color: var(--color-warning); }
+.text-error { color: var(--color-error); }
+.text-muted { color: var(--color-on-surface-variant); }
+.text-outline { color: var(--color-outline); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gutter-xs);
+  padding: var(--gutter-xs) var(--gutter-sm);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.badge-success {
+  background-color: var(--color-secure-container);
+  color: var(--color-on-secure-container);
+  border-color: rgba(78, 222, 163, 0.3);
+}
+.badge-success .badge-dot { background-color: var(--color-secure); }
+
+.badge-warning {
+  background-color: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+  border-color: rgba(255, 185, 95, 0.3);
+}
+.badge-warning .badge-dot { background-color: var(--color-warning); }
+
+.badge-error {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-color: rgba(255, 179, 173, 0.3);
+}
+.badge-error .badge-dot { background-color: var(--color-error); }
+
+.badge-info {
+  background-color: var(--color-surface-high);
+  color: var(--color-primary);
+  border-color: rgba(168, 232, 255, 0.3);
+}
+.badge-info .badge-dot { background-color: var(--color-primary-container); }
+
+.badge-numeric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gutter-sm);
+  padding: var(--gutter-sm) var(--gutter-md);
+  border-radius: var(--radius-default);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-state), border-color var(--transition-state), color var(--transition-state);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-high);
+  color: var(--color-on-surface);
+  border-color: var(--color-outline-variant);
+}
+.btn-secondary:hover {
+  background-color: var(--color-surface-highest);
+  border-color: var(--color-outline);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+}
+.btn-ghost:hover {
+  background-color: var(--color-surface-high);
+  color: var(--color-on-surface);
+}
+
+/* Cards */
+.card {
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-lg);
+}
+
+.card-elevated {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-xl);
+}
+
+/* Form Controls */
+.input-field {
+  width: 100%;
+  padding: var(--gutter-sm) var(--gutter-md);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  transition: border-color var(--transition-state), box-shadow var(--transition-state);
+}
+
+.input-field:focus {
+  border-color: var(--color-primary-container);
+  box-shadow: 0 0 0 1px var(--color-primary-container);
+}
+
+/* Shared Operational App Shell */
+.app-shell {
+  min-height: 1024px;
+  background-color: var(--color-surface);
+  display: flex;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  min-height: 1024px;
+  background-color: var(--color-surface-lowest);
+  border-right: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--gutter-lg) var(--gutter-md);
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+  padding: 0 var(--gutter-xs);
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-high);
+  border: 1px solid rgba(168, 232, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-xs);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+  padding: 10px 12px;
+  border-radius: var(--radius-default);
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color var(--transition-state), color var(--transition-state);
+}
+
+.nav-link:hover {
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface);
+}
+
+.nav-link.is-active {
+  background-color: var(--color-surface-high);
+  color: var(--color-primary);
+  border: 1px solid rgba(168, 232, 255, 0.25);
+}
+
+.nav-link-left {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+  padding-top: var(--gutter-md);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.sensor-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--gutter-sm) 12px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.sensor-pill-left {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secure);
+}
+
+.operator-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter-xs);
+}
+
+.operator-info {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
+.operator-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-high);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-header {
+  height: 64px;
+  padding: 0 var(--gutter-lg);
+  border-bottom: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-low);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-md);
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-md);
+}
+
+.subnet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gutter-xs);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+}
+
+.page-content {
+  padding: var(--gutter-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+  flex: 1;
+}
+
+/* Tables */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th {
+  padding: 12px var(--gutter-md);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  color: var(--color-on-surface-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 12px var(--gutter-md);
+  font-size: 14px;
+  border-bottom: 1px solid rgba(60, 73, 78, 0.5);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-surface-high);
+}
+
+/* Grid Layouts */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter-md);
+  align-items: stretch;
+}
+
+.main-split-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter-lg);
+  align-items: stretch;
+}
+
+.span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter-md);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter-sm);
+}
+
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .main-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .span-2 {
+    grid-column: span 1 / span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel & Card Variants */
+.panel {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+}
+
+.panel-inset {
+  width: 100%;
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-default);
+  padding: var(--gutter-md);
+}
+
+.kpi-card {
+  height: 100%;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+}
+
+.kpi-card-compact {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+}
+
+/* Filter Tab Bar */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gutter-xs);
+  background-color: var(--color-surface-lowest);
+  padding: var(--gutter-xs);
+  border-radius: var(--radius-default);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.tab-btn {
+  padding: var(--gutter-xs) var(--gutter-sm);
+  border-radius: var(--radius-default);
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--transition-state), color var(--transition-state);
+}
+
+.tab-btn:hover {
+  color: var(--color-on-surface);
+}
+
+.tab-btn.is-active {
+  background-color: var(--color-surface-high);
+  color: var(--color-primary);
+  border-color: rgba(168, 232, 255, 0.4);
+}
+
+/* Progress Bars */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-highest);
+  overflow: hidden;
+}
+
+.progress-track-sm {
+  height: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.progress-fill-secure { background-color: var(--color-secure); }
+.progress-fill-warning { background-color: var(--color-warning); }
+.progress-fill-primary { background-color: var(--color-primary-container); }
+
+/* Table Card Wrapper */
+.table-card {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+}
+
+.table-card thead {
+  background-color: var(--color-surface-container);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 12px;
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gutter-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gutter-xs);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.btn-destructive {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-color: rgba(255, 179, 173, 0.3);
+}
+.btn-destructive:hover {
+  background-color: var(--color-error);
+  color: var(--color-on-error);
+}
+
+.btn-acknowledged {
+  background-color: var(--color-secure-container);
+  color: var(--color-on-secure-container);
+  border-color: transparent;
+  cursor: default;
+}
+
+.signout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  border: 1px solid var(--color-outline-variant);
+  transition: background-color var(--transition-state), color var(--transition-state);
+}
+.signout-btn:hover {
+  background-color: var(--color-surface-high);
+  color: var(--color-on-surface);
+}
+</style>
+  <style>
+    .topology-svg {
+      width: 100%;
+      height: 320px;
+      display: block;
+    }
+
+    .topo-node {
+      cursor: pointer;
+      transition: opacity 150ms ease-out;
+    }
+
+    .topo-link {
+      transition: opacity 150ms ease-out;
+    }
+
+    .inspector-card {
+      justify-content: space-between;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--gutter-sm);
+      border-bottom: 1px solid var(--color-outline-variant);
+      padding-bottom: var(--gutter-md);
+    }
+
+    .inspector-stat-box {
+      background-color: var(--color-surface-lowest);
+      border: 1px solid var(--color-outline-variant);
+      border-radius: var(--radius-default);
+      padding: var(--gutter-sm);
+    }
+
+    .inspector-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gutter-md);
+    }
+
+    .inspector-label {
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: var(--gutter-xs);
+    }
+
+    .inspector-footer {
+      padding-top: var(--gutter-md);
+      border-top: 1px solid var(--color-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gutter-sm);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gutter-md);
+    }
+
+    .alerts-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gutter-md);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="aegisnet_network_dashboard.html" class="sidebar-brand">
+          <div class="brand-icon">
+            <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">shield_lock</span>
+          </div>
+          <div>
+            <span class="title-lg" style="font-family: var(--font-headline); display: block; line-height: 1;">AegisNet</span>
+            <span class="mono-sm text-muted">v4.2.1</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="sidebar-nav">
+          <a href="aegisnet_network_dashboard.html" aria-current="page" class="nav-link is-active">
+            <span class="nav-link-left">
+              <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;">monitoring</span>
+              <span class="label-lg">Overview</span>
+            </span>
+          </a>
+          <a href="aegisnet_ip_scan_discovery.html" class="nav-link">
+            <span class="nav-link-left">
+              <span class="material-symbols-outlined" style="font-size: 20px;">radar</span>
+              <span class="label-lg">IP Scan</span>
+            </span>
+          </a>
+          <a href="aegisnet_scan_results_vulnerabilities.html" class="nav-link">
+            <span class="nav-link-left">
+              <span class="material-symbols-outlined" style="font-size: 20px;">dns</span>
+              <span class="label-lg">Scan Results</span>
+            </span>
+          </a>
+          <a href="aegisnet_system_alerts.html" class="nav-link">
+            <span class="nav-link-left">
+              <span class="material-symbols-outlined" style="font-size: 20px;">notifications_active</span>
+              <span class="label-lg">System Alerts</span>
+            </span>
+            <span class="badge-numeric" role="status" aria-label="4 active alerts">4</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sensor-pill">
+          <span class="sensor-pill-left">
+            <span class="pulse-dot" role="status" aria-label="Engine online"></span>
+            <span class="label-sm">Sensor Engine</span>
+          </span>
+          <span class="mono-sm text-secure">LIVE</span>
+        </div>
+
+        <div class="operator-row">
+          <div class="operator-info">
+            <div class="operator-avatar">MV</div>
+            <div>
+              <p class="label-md">M. Vance</p>
+              <p class="mono-sm text-muted">SOC Lead</p>
+            </div>
+          </div>
+          <a href="aegisnet_user_login.html" aria-label="Sign out" class="signout-btn">
+            <span class="material-symbols-outlined" style="font-size: 18px;">logout</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Operational Workspace -->
+    <div class="main-area">
+      <header class="top-header">
+        <h1 class="headline-md">Network Overview</h1>
+        <div class="header-actions">
+          <span class="mono-sm text-muted tabular-nums">UTC 18:26:04</span>
+          <span class="subnet-chip mono-sm tabular-nums">
+            <span class="badge-dot" style="background-color: var(--color-primary-container);"></span>
+            4 Subnets Monitored
+          </span>
+          <a href="aegisnet_ip_scan_discovery.html" class="btn btn-primary">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">radar</span>
+            <span>Launch IP Scan</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Top KPI Row -->
+        <section aria-label="Key telemetry metrics" class="kpi-grid">
+          <article class="kpi-card">
+            <header class="kpi-row">
+              <span class="label-sm text-muted">Real-Time Network Health</span>
+              <span class="material-symbols-outlined text-secure" style="font-size: 20px;">verified_user</span>
+            </header>
+            <div class="kpi-row">
+              <span class="display-lg text-secure tabular-nums">98.6%</span>
+              <span class="badge badge-success" role="status">
+                <span class="badge-dot"></span>
+                <span>Optimal</span>
+              </span>
+            </div>
+            <p class="mono-sm text-muted tabular-nums">Avg latency 3.4 ms · 0.01% loss</p>
+          </article>
+
+          <article class="kpi-card">
+            <header class="kpi-row">
+              <span class="label-md text-muted">Active Devices</span>
+              <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">devices</span>
+            </header>
+            <div class="kpi-row">
+              <span class="display-lg tabular-nums">1,284</span>
+              <span class="mono-sm text-primary tabular-nums">+12 today</span>
+            </div>
+            <p class="mono-sm text-muted tabular-nums">1,269 verified · 15 unprofiled</p>
+          </article>
+
+          <article class="kpi-card">
+            <header class="kpi-row">
+              <span class="label-md text-muted">Open Alerts</span>
+              <span class="material-symbols-outlined text-error" style="font-size: 20px;">gpp_maybe</span>
+            </header>
+            <div class="kpi-row">
+              <span class="display-lg tabular-nums">4</span>
+              <span class="badge badge-error" role="status">
+                <span class="badge-dot"></span>
+                <span>2 Critical</span>
+              </span>
+            </div>
+            <p class="mono-sm text-muted tabular-nums">2 critical · 2 warning</p>
+          </article>
+
+          <article class="kpi-card">
+            <header class="kpi-row">
+              <span class="label-md text-muted">Last Full Sweep</span>
+              <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">schedule</span>
+            </header>
+            <div class="kpi-row">
+              <span class="display-lg tabular-nums">14m</span>
+              <span class="mono-sm text-secure tabular-nums">100% covered</span>
+            </div>
+            <p class="mono-sm text-muted tabular-nums">Next auto-sweep in 46m</p>
+          </article>
+        </section>
+
+        <!-- Interactive Network Topology Map + Node Inspector -->
+        <section aria-label="Interactive network topology map" class="main-split-grid">
+          <article class="panel span-2">
+            <header class="panel-header">
+              <div>
+                <h2 class="title-lg">Interactive Network Topology Map</h2>
+                <p class="body-sm text-muted">Live device graph grouped by subnet. Select a node to inspect link health and active connections.</p>
+              </div>
+              <div class="legend-row">
+                <span class="legend-item text-secure">
+                  <span class="legend-dot" style="background-color: var(--color-secure);"></span>
+                  Healthy Link
+                </span>
+                <span class="legend-item text-primary">
+                  <span class="legend-dot" style="background-color: var(--color-primary-container);"></span>
+                  Active Flow
+                </span>
+                <span class="legend-item text-warning">
+                  <span class="legend-dot" style="background-color: var(--color-warning);"></span>
+                  Degraded
+                </span>
+                <span class="legend-item text-error">
+                  <span class="legend-dot" style="background-color: var(--color-error);"></span>
+                  Critical
+                </span>
+              </div>
+            </header>
+
+            <!-- Subnet Filter Bar -->
+            <div class="tab-bar">
+              <button type="button" data-subnet="all" class="topo-filter tab-btn is-active">All Subnets (4)</button>
+              <button type="button" data-subnet="core" class="topo-filter tab-btn">Core · 10.24.0.0/22</button>
+              <button type="button" data-subnet="k8s" class="topo-filter tab-btn">K8s Prod · 10.24.8.0/22</button>
+              <button type="button" data-subnet="auth" class="topo-filter tab-btn">Identity · 172.16.4.0/24</button>
+              <button type="button" data-subnet="storage" class="topo-filter tab-btn">Storage · 192.168.10.0/24</button>
+            </div>
+
+            <!-- Interactive SVG Topology Graph -->
+            <div class="panel-inset">
+              <svg viewBox="0 0 740 340" class="topology-svg" role="img" aria-label="Interactive network topology map showing subnets, routers, servers, and link health">
+                <!-- Subnet Group Containers -->
+                <rect x="14" y="16" width="210" height="308" rx="8" fill="#111C2D" stroke="#3C494E" stroke-dasharray="5 4" stroke-width="1"></rect>
+                <text x="26" y="36" fill="#A8E8FF" font-family="Spline Sans Mono, monospace" font-size="11">CORE · 10.24.0.0/22</text>
+
+                <rect x="242" y="16" width="244" height="190" rx="8" fill="#111C2D" stroke="#3C494E" stroke-dasharray="5 4" stroke-width="1"></rect>
+                <text x="254" y="36" fill="#FFB95F" font-family="Spline Sans Mono, monospace" font-size="11">K8S PROD · 10.24.8.0/22</text>
+
+                <rect x="504" y="16" width="222" height="145" rx="8" fill="#111C2D" stroke="#3C494E" stroke-dasharray="5 4" stroke-width="1"></rect>
+                <text x="516" y="36" fill="#4EDEA3" font-family="Spline Sans Mono, monospace" font-size="11">IDENTITY · 172.16.4.0/24</text>
+
+                <rect x="242" y="220" width="484" height="104" rx="8" fill="#111C2D" stroke="#3C494E" stroke-dasharray="5 4" stroke-width="1"></rect>
+                <text x="254" y="240" fill="#BBC9CF" font-family="Spline Sans Mono, monospace" font-size="11">STORAGE &amp; BACKUP · 192.168.10.0/24</text>
+
+                <!-- Active Connection Links -->
+                <path class="topo-link" data-subnets="core" d="M 119 102 L 119 196" fill="none" stroke="#4EDEA3" stroke-width="2.5"></path>
+                <text x="128" y="152" fill="#4EDEA3" font-family="Spline Sans Mono, monospace" font-size="10">1.4 ms · 10G</text>
+
+                <path class="topo-link" data-subnets="core k8s" d="M 155 218 L 285 92" fill="none" stroke="#FFB3AD" stroke-width="2" stroke-dasharray="5 4"></path>
+                <path class="topo-link" data-subnets="core k8s" d="M 155 224 L 385 148" fill="none" stroke="#FFB95F" stroke-width="2"></path>
+                <path class="topo-link" data-subnets="core auth" d="M 155 212 C 300 180, 420 120, 560 92" fill="none" stroke="#00D4FF" stroke-width="2.2"></path>
+                <path class="topo-link" data-subnets="core storage" d="M 155 236 L 340 274" fill="none" stroke="#FFB95F" stroke-width="2" stroke-dasharray="4 3"></path>
+                <path class="topo-link" data-subnets="k8s" d="M 332 96 L 412 132" fill="none" stroke="#00D4FF" stroke-width="1.8"></path>
+
+                <!-- Device Nodes -->
+                <g class="topo-node" data-subnet="core" data-name="edge-gw-01" data-ip="10.24.0.1" data-type="Perimeter Firewall" data-status="Secure" data-latency="2.1 ms" data-throughput="4.82 Gbps" data-links="core-sw-02 (10GbE), WAN Uplink (25GbE)">
+                  <rect x="44" y="58" width="150" height="44" rx="6" fill="#1F2A3C" stroke="#4EDEA3" stroke-width="1.8"></rect>
+                  <circle cx="60" cy="80" r="5" fill="#4EDEA3"></circle>
+                  <text x="74" y="77" fill="#D8E3FB" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">edge-gw-01</text>
+                  <text x="74" y="92" fill="#A8E8FF" font-family="Spline Sans Mono, monospace" font-size="10">10.24.0.1</text>
+                </g>
+
+                <g class="topo-node" data-subnet="core" data-name="core-sw-02" data-ip="10.24.0.2" data-type="L3 Core Switch" data-status="Secure" data-latency="1.4 ms" data-throughput="8.40 Gbps" data-links="edge-gw-01, k8s-prod-node-04, auth-idp-01, nas-vault-03">
+                  <rect x="44" y="196" width="150" height="44" rx="6" fill="#1F2A3C" stroke="#00D4FF" stroke-width="2"></rect>
+                  <circle cx="60" cy="218" r="5" fill="#4EDEA3"></circle>
+                  <text x="74" y="215" fill="#D8E3FB" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">core-sw-02</text>
+                  <text x="74" y="230" fill="#A8E8FF" font-family="Spline Sans Mono, monospace" font-size="10">10.24.0.2</text>
+                </g>
+
+                <g class="topo-node" data-subnet="k8s" data-name="k8s-prod-node-04" data-ip="10.24.1.18" data-type="Kubernetes Worker" data-status="Critical" data-latency="4.8 ms" data-throughput="1.94 Gbps" data-links="core-sw-02 (CVE-2026-2140 Flagged), db-replica-02">
+                  <rect x="262" y="56" width="166" height="44" rx="6" fill="#2A3548" stroke="#FFB3AD" stroke-width="2"></rect>
+                  <circle cx="278" cy="78" r="5" fill="#FFB3AD"></circle>
+                  <text x="292" y="75" fill="#D8E3FB" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">k8s-prod-node-04</text>
+                  <text x="292" y="90" fill="#FFB3AD" font-family="Spline Sans Mono, monospace" font-size="10">10.24.1.18 · CVSS 9.1</text>
+                </g>
+
+                <g class="topo-node" data-subnet="k8s" data-name="db-replica-02" data-ip="10.24.2.44" data-type="PostgreSQL Replica" data-status="Warning" data-latency="3.9 ms" data-throughput="920 Mbps" data-links="core-sw-02, k8s-prod-node-04 (Port 5432)">
+                  <rect x="306" y="132" width="172" height="44" rx="6" fill="#1F2A3C" stroke="#FFB95F" stroke-width="1.8"></rect>
+                  <circle cx="322" cy="154" r="5" fill="#FFB95F"></circle>
+                  <text x="336" y="151" fill="#D8E3FB" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">db-replica-02</text>
+                  <text x="336" y="166" fill="#FFB95F" font-family="Spline Sans Mono, monospace" font-size="10">10.24.2.44 · CVSS 6.4</text>
+                </g>
+
+                <g class="topo-node" data-subnet="auth" data-name="auth-idp-01" data-ip="172.16.4.10" data-type="Identity Provider" data-status="Secure" data-latency="3.8 ms" data-throughput="640 Mbps" data-links="core-sw-02 (TLS 1.3 mTLS Verified)">
+                  <rect x="536" y="68" width="166" height="44" rx="6" fill="#1F2A3C" stroke="#4EDEA3" stroke-width="1.8"></rect>
+                  <circle cx="552" cy="90" r="5" fill="#4EDEA3"></circle>
+                  <text x="566" y="87" fill="#D8E3FB" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">auth-idp-01</text>
+                  <text x="566" y="102" fill="#4EDEA3" font-family="Spline Sans Mono, monospace" font-size="10">172.16.4.10 · Secure</text>
+                </g>
+
+                <g class="topo-node" data-subnet="storage" data-name="nas-vault-03" data-ip="192.168.10.50" data-type="Backup Storage" data-status="Warning" data-latency="6.2 ms" data-throughput="1.15 Gbps" data-links="core-sw-02 (SMBv2 Legacy Cipher)">
+                  <rect x="340" y="256" width="176" height="44" rx="6" fill="#1F2A3C" stroke="#FFB95F" stroke-width="1.8"></rect>
+                  <circle cx="356" cy="278" r="5" fill="#FFB95F"></circle>
+                  <text x="370" y="275" fill="#D8E3FB" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">nas-vault-03</text>
+                  <text x="370" y="290" fill="#FFB95F" font-family="Spline Sans Mono, monospace" font-size="10">192.168.10.50 · Warn</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Selected Node & Link Health Inspector -->
+          <article class="panel inspector-card">
+            <header class="inspector-header">
+              <div>
+                <span class="label-sm text-muted inspector-label">Selected Node</span>
+                <h2 id="topo-node-name" class="headline-md">core-sw-02</h2>
+                <span id="topo-node-ip" class="mono-md text-primary tabular-nums">10.24.0.2</span>
+              </div>
+              <span id="topo-node-badge" class="badge badge-success" role="status">
+                <span class="badge-dot"></span>
+                <span id="topo-node-status">Secure</span>
+              </span>
+            </header>
+
+            <div class="inspector-body">
+              <div class="grid-2">
+                <div class="inspector-stat-box">
+                  <span class="label-sm text-muted" style="display: block;">Link Latency</span>
+                  <span id="topo-node-latency" class="mono-lg text-secure tabular-nums">1.4 ms</span>
+                </div>
+                <div class="inspector-stat-box">
+                  <span class="label-sm text-muted" style="display: block;">Throughput</span>
+                  <span id="topo-node-throughput" class="mono-lg text-primary tabular-nums">8.40 Gbps</span>
+                </div>
+              </div>
+
+              <div>
+                <span class="label-sm text-muted inspector-label">Device Role</span>
+                <p id="topo-node-type" class="body-md">L3 Core Switch</p>
+              </div>
+
+              <div>
+                <span class="label-sm text-muted inspector-label">Active Connections</span>
+                <p id="topo-node-links" class="mono-sm text-muted" style="line-height: 1.6;">edge-gw-01, k8s-prod-node-04, auth-idp-01, nas-vault-03</p>
+              </div>
+            </div>
+
+            <footer class="inspector-footer">
+              <span class="mono-sm text-muted">Click any node on map</span>
+              <a href="../scan-results/ScanResults.html" class="btn btn-secondary">
+                <span>Inspect Host</span>
+                <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Recent System Alerts Table -->
+        <section class="alerts-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="title-lg">Recent System Alerts</h2>
+              <p class="body-sm text-muted">Latest anomalous behaviors and CVE detections requiring operator review</p>
+            </div>
+            <a href="../system-alerts/SystemAlerts.html" class="btn btn-secondary">
+              <span class="label-md">Open Alert Queue</span>
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Target Node</th>
+                  <th scope="col">Timestamp</th>
+                  <th scope="col" class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="badge badge-error" role="status">
+                      <span class="badge-dot"></span>
+                      <span>Critical</span>
+                    </span>
+                  </td>
+                  <td class="body-md">CVE-2026-2140 OpenSSL RCE signature detected on port 6443</td>
+                  <td><span class="mono-md text-primary tabular-nums">k8s-prod-node-04 (10.24.1.18)</span></td>
+                  <td><span class="mono-sm text-muted tabular-nums">18:22:41 UTC</span></td>
+                  <td class="text-right"><a href="../scan-results/ScanResults.html" class="text-link">Inspect Host</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="badge badge-error" role="status">
+                      <span class="badge-dot"></span>
+                      <span>Critical</span>
+                    </span>
+                  </td>
+                  <td class="body-md">Repeated SSH brute-force attempts blocked at perimeter</td>
+                  <td><span class="mono-md text-primary tabular-nums">edge-gw-01 (10.24.0.1)</span></td>
+                  <td><span class="mono-sm text-muted tabular-nums">18:19:05 UTC</span></td>
+                  <td class="text-right"><a href="../system-alerts/SystemAlerts.html" class="text-link">Review Log</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="badge badge-warning" role="status">
+                      <span class="badge-dot"></span>
+                      <span>Warning</span>
+                    </span>
+                  </td>
+                  <td class="body-md">PostgreSQL auth policy drift (CVE-2026-1892)</td>
+                  <td><span class="mono-md text-primary tabular-nums">db-replica-02 (10.24.2.44)</span></td>
+                  <td><span class="mono-sm text-muted tabular-nums">18:11:30 UTC</span></td>
+                  <td class="text-right"><a href="../scan-results/ScanResults.html" class="text-link">Inspect Host</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="badge badge-success" role="status">
+                      <span class="badge-dot"></span>
+                      <span>Secure</span>
+                    </span>
+                  </td>
+                  <td class="body-md">Automated certificate rotation verified on identity cluster</td>
+                  <td><span class="mono-md text-primary tabular-nums">auth-idp-01 (172.16.4.10)</span></td>
+                  <td><span class="mono-sm text-muted tabular-nums">18:02:14 UTC</span></td>
+                  <td class="text-right"><a href="../system-alerts/SystemAlerts.html" class="label-md text-muted">Details</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const nodes = document.querySelectorAll('.topo-node');
+      const links = document.querySelectorAll('.topo-link');
+      const filters = document.querySelectorAll('.topo-filter');
+
+      const nameEl = document.getElementById('topo-node-name');
+      const ipEl = document.getElementById('topo-node-ip');
+      const statusEl = document.getElementById('topo-node-status');
+      const badgeEl = document.getElementById('topo-node-badge');
+      const latencyEl = document.getElementById('topo-node-latency');
+      const throughputEl = document.getElementById('topo-node-throughput');
+      const typeEl = document.getElementById('topo-node-type');
+      const linksEl = document.getElementById('topo-node-links');
+
+      const statusClasses = {
+        Secure: 'badge badge-success',
+        Warning: 'badge badge-warning',
+        Critical: 'badge badge-error'
+      };
+
+      nodes.forEach(function (node) {
+        node.addEventListener('click', function () {
+          const status = node.getAttribute('data-status');
+          nameEl.textContent = node.getAttribute('data-name');
+          ipEl.textContent = node.getAttribute('data-ip');
+          statusEl.textContent = status;
+          badgeEl.className = statusClasses[status] || statusClasses.Secure;
+          latencyEl.textContent = node.getAttribute('data-latency');
+          throughputEl.textContent = node.getAttribute('data-throughput');
+          typeEl.textContent = node.getAttribute('data-type');
+          linksEl.textContent = node.getAttribute('data-links');
+        });
+      });
+
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-subnet');
+          filters.forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+
+          nodes.forEach(function (node) {
+            const match = target === 'all' || node.getAttribute('data-subnet') === target;
+            node.style.opacity = match ? '1' : '0.25';
+          });
+
+          links.forEach(function (link) {
+            const subnets = (link.getAttribute('data-subnets') || '').split(' ');
+            const match = target === 'all' || subnets.includes(target);
+            link.style.opacity = match ? '1' : '0.15';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

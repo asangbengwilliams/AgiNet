@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        :root{
+            --bg:#0E1217;
+            /* TEXT COLOR PALETTE */
+            --text:#E6EAEF;
+            --text-dim:#8A97A6;
+            --text-faint:#545F6E;
+            
+            /* BORDERS COLOR  */
+            --border:#202F3A;
+            --border-soft:#1E2630;
+            
+            /* FOR NAV BAR */
+            --panel:#151B22;
+            --panel-raised:#1A222B;
+            
+            /* NODES AND STATUS */
+            --ok:#3DDC97;
+            --ok-dim:#1E4A3B;
+            --warn:#E8A33D;
+            --warn-dim:#4A3A16;
+            --crit:#E85D4A;
+            --crit-dim:#4A241E;
+            --accent:#5A8DEE;
+            --scan:rgb(50, 250, 50);
+
+            /* for fonts */
+            --mono: 'IBM Plex Mono ', monospace;
+            --sans: 'Space Grostesk', sans-serif;
+
+        }
+        *{box-sizing: border-box; margin: 0; padding: 0;}
+        body{
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .shell{
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 100vh;
+        }
+        .sidebar{
+            background-color: var(--panel);
+            border-right: 1px solid var(--border-soft);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        .logo{
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-soft);
+        margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-soft);
+            border: none;
+            width: 200px;
+            height: 100px;
+            margin-right: 250px;
+            }
+            a{
+                text-decoration: none;
+                color: var(--accent);
+            }
+            
+       
+            
+        .nav{
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+       .nav a{
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 22px;
+        color: var(--text-dim);
+        text-decoration: none;
+        font-size: 13.5px;
+        border-left: 2px solid transparent;
+       }
+       nav a.active {
+           color: var(--text);
+           background: var(--panel-raised);
+           border-left: 2px solid var(--accent);
+        }
+        main{
+            padding: 22px 30px 40px;
+        }
+         .heading{
+            display: flex;
+            justify-content:space-evenly;
+            align-items: center;
+            margin-top: 15px;
+           
+           
+        }
+        h1{
+            display:flex;
+            justify-content:center;
+            align-items: center;
+            margin-right: 600px;
+           
+        }
+        .sub-text{
+            color: var(--text-dim);
+            font-family: var(--mono);
+        }
+        .btn{
+            background: var(--ok);
+            border: none;
+            height: 35px;
+            padding: 1px 2px;
+        }
+        .btn:hover{
+            background: var(--accent);
+            border: none;
+            height: 35px;
+            padding: 1px 2px;
+        }
+        .info-grid{
+            margin-bottom: 25px;
+        }
+        .card-result{
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            justify-content: center;
+        }
+        .card-label{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dim);
+            font-family: var(--sans);
+        }
+        .delta{
+            color: var(--ok);
+            font-size: 12px;
+            font-weight: 500;
+        
+        }
+        .warn{
+             color: var(--warn);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .crit{
+             color: var(--crit);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .boxes{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap:40px;
+            margin-top: 25px;
+            width:150vh;
+            justify-content: center;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+         
+        }
+
+        .card{
+            background: var(--border-soft);
+            border: 1px solid var(--border);
+            width: 200px;
+            margin-top: 5px;
+            padding: 1px 2px;
+            
+        }
+        .Topology{
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            border: 1px solid var(--border);
+            gap: 18px;
+            margin-bottom: 18px;
+            
+           
+        }
+        .panel{
+            background: var(--panel);
+            border: 1px solid var(--border-soft);
+           width: 900px;
+           justify-content: center;
+           align-items: center;
+           margin-left: auto;
+           margin-right: auto;
+           
+           
+
+        }
+        .graph-header{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 14px 18px;
+            background: var(--border-soft);
+        }
+        .graph-header h2{
+            font-size: 14px;
+            font-weight: 600;
+
+        }
+        .graph-link{
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--accent);
+
+        }
+
+    .topo{
+        height: 350px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at 30% 35% , rgba(90,141,238,0.06), transparent)
+        repeating-linear-gradient(0deg, var(--border-soft) 0, var(--border-soft)1px, transparent 1px, transparent 32px)
+        repeating-linear-gradient(90deg, var(--border-soft) 0, var(--border-soft)1px, transparent 1px, transparent 32px)
+        ;
+        
+    }
+    .topo::after{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -30%;
+        width: 30%;
+        height: 100%;
+        background: linear-gradient(90deg,transparent, rgba(90,141,238,0.08), transparent);
+        animation: sweep 5s  linear infinite;
+     }
+     @keyframes sweep{
+        to{left: 130%;}
+     }
+    .node{
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+    .node-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--ok);
+        box-shadow: 0 0 0 4px var(--ok-dim);
+    }
+     .node.switch .node-dot{
+        background: var(--accent);
+         width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px rgba(90,141,238,0.18);
+    }
+    .node.crit .node-dot{
+        background: var(--crit);
+         width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px var(--crit-dim);
+         animation: pulse 1.4s ease-in-out infinite ;
+    }
+     .node.warn .node-dot{
+        background: var(--warn);
+         width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px var(--warn-dim);
+       
+        
+    }
+    @keyframes pulse{
+        0%,100% {box-shadow: 0 0 0 4px var(--crit-dim)}
+        50% {box-shadow: 0 0 0 8px var(--crit-dim)}
+    }
+    .list-event{
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 12px;
+        margin-left: 15px;
+        border-bottom: 1px solid var(--border-soft);
+        
+    }
+    .event{
+        position: relative;
+        margin-left: 25px;
+    }
+    .event.criti::before{
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: -15px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--crit);
+    }
+    .event::before{
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: -15px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--ok);
+    }
+    .event.warni::before{
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: -15px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--warn);
+    }
+    table{
+        border-collapse: collapse;
+        
+    }
+    th{
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-faint);
+        padding: 6px 55px;
+         border-bottom: 1px solid var(--border);
+    }
+    td{
+         padding: 6px 55px;
+         font-size: 11px;
+         font-weight: 500;
+         border-bottom: 1px solid var(--border-soft);
+    }
+    td.status{
+        color: var(--ok);
+        position: relative;
+    }
+     td.status::before{
+        content: "";
+        background: var(--ok);
+        position: absolute;
+        top: 15px;
+        left: 40px;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+    }
+    img.svg{
+        width: 30px;
+        color: white;
+    }
+     
+    
+    
+</style>
+    
+
+   
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-mark"><img class="logo" src="images/brand.png" alt="logo"></div>
+            </div>
+            <nav class="nav">
+            <a href="#" class="nav-link active"> <img class="svg active" src="images/svg/chart-2-svgrepo-com.svg" alt=""> Dasboard</a>
+            <a href="Devices.html" class="nav-link">Devices</a>
+            <a href="#" class="nav-link">Topolgy</a>
+            <a href="#" class="nav-link">setting</a>
+            <a href="#" class="nav-link">Scan result</a>
+            <a href="#" class="nav-link">notifications</a>
+            <a href="#" class="nav-link">setting</a>
+</nav>
+        </aside>
+   
+    
+        
+
+
+<main>
+<section class="heading">
+    <div class="heading-section">
+        <h1 class="page-name">Dashboard</h1>
+        <p class="sub-text">Last scan .....</p>
+    </div>
+    <div class="scan-btn"><button class="btn">Start scan</button></div>
+</section>
+<!-- GRID SECTION  -->
+    <section class="info-grid">
+        <div class="boxes">
+            <div class="card">
+                <div class="card-label">Devices</div>
+                <div class="card-result">38 <span class="delta up">/40</span></div>
+
+            </div>
+            <div class="card">
+                <div class="card-label">New</div>
+                <div class="card-result">2 <span class="delta up">+2</span></div>
+
+            </div>
+            <div class="card">
+                <div class="card-label">Notification</div>
+                <div class="card-result">10 <span class="warn">2 alerts</span></div>
+            </div>
+            <div class="card">
+                <div class="card-label">critical ports</div>
+                <div class="card-result">2 <span class=" crit">&DownArrowUpArrow; nouveaux</span></div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="Topolgy">
+        <div class="panel">
+        <div class="graph">
+            <div class="graph-header">
+                <h2 class="graph-label">Network topology</h2>
+                <div class="graph-link"><a href="#">view all</a></div>
+            </div>
+            <div class="graph-grid">
+                <div class="topo">
+                    <div class="node " style="top: 45%; left: 24%">
+                        <div class="node-dot "></div>
+                        <div class="dot-label">GZ-45</div>
+                    </div>
+                    <div class="node switch " style="top: 45%; left: 48%">
+                        <div class="node-dot" ;></div>
+                        <div class="dot-label">SRD-V40</div>
+                    </div>
+                    <div class="node " style="top: 75px; left: 55px; right: 66px ; ">
+                        <div class="node-dot" ></div>
+                        <div class="dot-label">SRW-23</div>
+                    </div>
+                    <div class="node " style="top: 75%; left: 24%">
+                        <div class="node-dot"></div>
+                        <div class="dot-label">ZWW-R3C</div>
+                    </div>
+                    <div class="node  warn" style="top: 85%; left: 54%">
+                        <div class="node-dot" ></div>
+                        <div class="dot-label">WFZ-5PN</div>
+                    </div>
+                    <div class="node crit" style="top: 40%; left: 84%">
+                        <div class="node-dot" ></div>
+                        <div class="dot-label">VP-R3W</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+    <div class="Topolgy">
+        <div class="panel" style="margin-top: 15px;">
+        <div class="graph">
+            <div class="graph-header" style="display: flex; justify-content: flex-start;">
+                <h2 class="graph-label">Network topology</h2>
+            </div>
+        </div>
+        <div class="list-event">
+            <div class="event criti"><p>Port <b>3389</b> open on <b>WS-14</b></p> <P class="sub-text">4hrs</P></div>
+        </div>  
+        <div class="list-event">
+            <div class="event"><p>New Devices found: <b>192.168.1...</b> </p> <P class="sub-text">4hrs</P></div>
+        </div>  
+        <div class="list-event">
+            <div class="event warni"><p> <b>WFZ-5PN </b>offline since  the <b>2 </b> last scan</p> <P class="sub-text">4hrs</P></div>
+        </div>  
+        <div class="list-event">
+            <div class="event "><p>Scan completed ; 40 devices, 1 error, 1 waning </p> <P class="sub-text">4hrs</P></div>
+        </div>  
+        <div class="list-event">
+            <div class="event"><p>Port <b>3389</b> open on <b>WS-14</b></p> <P class="sub-text">4hrs</P></div>
+        </div>  
+        </div>
+        
+
+    </div>
+
+            <!-- SCHEDULE SECTION -->
+
+    <div class="Topology" style="margin-top: 20px; border: none; margin-left: 75px;">
+        <div class="panel">
+            <div class="graph-header" style="display: flex; justify-content: space-between;">
+                <h2 class="graph-label">Schedule scans</h2>
+                <div class="graph-link"><a href="#">Edit</a></div>
+            </div>
+            <table>
+               <thead>
+                        <tr>
+                         <th><p class="sub-text">Event</p></th>
+                         <th><p class="sub-text">Target</p></th>
+                        <th><p class="sub-text">Frequency</p></th>
+                          <th><p class="sub-text">Next session</p></th>
+                         <th><p class="sub-text">status</p></th>
+                          
+                        </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>scan completed</td>
+                        <td>192.168.1....</td>
+                        <td>Every 6hrs</td>
+                        <td><time datetime="">18:00</time></td>
+                        <td class="status">actif</td>
+                    </tr>
+                    <tr>
+                        <td>critical Ports</td>
+                        <td>192.168.1....</td>
+                        <td>Every Hours</td>
+                        <td><time datetime="">18:00</time></td>
+                        <td class="status">actif</td>
+                    </tr>
+                    <tr>
+                        <td>Unauthorized devices</td>
+                        <td>192.168.1....</td>
+                        <td>Every <time datetime="time">6am</time></td>
+                        <td><time datetime="">tomorro 6am</time></td>
+                        <td class="status">actif</td>
+                    </tr>
+                </tbody>
+               
+            </table>
+        </div>
+        
+    </div>
+
+    </main>
+     </div>
+
+
+</body>
+</html>

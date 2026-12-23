@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/devices.css">
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="brand"><img class="logo" src="images/brand.png" alt="logo"></div>
+    <div class="links">
+        <ul class="navbar-links">
+            <li class="nav-item"><a href="Dashboard.html" class="nav-link ">Dasboard</a></li>
+            <li class="nav-item"><a href="#" class="nav-link active">Devices</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Topolgy</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">setting</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Scan result</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">notifications</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">setting</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="heading">
+    <div class="heading-section">
+        <h1 class="page-name">Devices</h1>
+        <p class="sub-text" id="devFound">40 devices found, 38 actif.....</p>
+    </div>
+    <div class="scan-btn"><button class="btn">+ add device manually</button></div>
+</section>
+
+<div class="dropdowns">
+    <div class="search-bars">
+        <input type="text" placeholder="Search IP, MAC, hostname">
+        <select name="" id="iP">
+            <option class="sub-text" value="192.168.1....">ALL</option>
+            <option value="192.168.1....">192.168.1....</option>
+            <option value="176.64.1....">176.64.1....</option>
+            
+        </select>
+
+        <select name="Operating sys" id="OperatingSys">
+            <option class="sub-text" value="">All OperatingSys</option>
+            <option class="sub-text" value="windows">windows</option>
+            <option value="linux">Linux</option>
+            <option value="">Unknown</option>
+            
+        </select>
+
+    </div>
+</div>
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+    <div class=" opt-buttons">
+        <button class="btn-1" style="display: flex; justify-content: space-between; gap: 5px; padding: 1px 2px; ">All <p class="sub-text" id="devTotal">3</p></button> 
+        <button class="btn-1 actif"style="display: flex; justify-content: space-between; gap: 5px; padding: 1px 2px;" >Actifs <p class="sub-text" id="actifTotal">3</p></button>
+        <button class="btn-1 crit"style="display: flex; justify-content: space-between; gap: 5px; padding: 1px 2px;">Critical <p class="sub-text" id="critTotal">3</p></button>
+        <button class="btn-1 off"style="display: flex; justify-content: space-between; gap: 5px; padding: 1px 2px;">Offline <p class="sub-text" id="offTotal">3</p></button>
+
+    </div>
+</div>
+
+    <div class="table-info">
+        <div class="panel">
+           <table>
+            <thead>
+                <tr>
+                    <th>checked</th>
+                    <th>Devices</th>
+                    <th>IP address</th>
+                    <th>MAC address</th>
+                    <th>System</th>
+                    <th>Open ports</th>
+                    <th>priority</th>
+                    <th>Last seen</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" name="" id="">
+                    </td>
+                    <td class="status">hostname</td>
+                    <td>192.168.1....</td>
+                    <td>3C:5A:66:9E:01</td>
+                    <td>OS</td>
+                    <td>6</td>
+                    <td class="crit">critical</td>
+                    <td>4hrs passed</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="" id="">
+                    </td>
+                    <td class="status">hostname</td>
+                    <td>192.168.1....</td>
+                    <td>3C:5A:66:9E:01</td>
+                    <td>OS</td>
+                    <td>6</td>
+                    <td class="priority crit">critical</td>
+                    <td>4hrs passed</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="" id="">
+                    </td>
+                    <td class="status">hostname</td>
+                    <td>192.168.1....</td>
+                    <td>3C:5A:66:9E:01</td>
+                    <td>OS</td>
+                    <td>6</td>
+                    <td class="crit">critical</td>
+                    <td>4hrs passed</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="" id="">
+                    </td>
+                    <td class="status">hostname</td>
+                    <td>192.168.1....</td>
+                    <td>3C:5A:66:9E:01</td>
+                    <td>OS</td>
+                    <td>6</td>
+                    <td class=" priority crit">critical</td>
+                    <td>4hrs passed</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="" id="">
+                    </td>
+                    <td class="status crit">hostname</td>
+                    <td>192.168.1....</td>
+                    <td>3C:5A:66:9E:01</td>
+                    <td>OS</td>
+                    <td>6</td>
+                    <td class="crit">critical</td>
+                    <td>4hrs passed</td>
+                </tr>
+            </tbody>
+           </table>
+        </div>
+    </div>
+    
+</body>
+</html>

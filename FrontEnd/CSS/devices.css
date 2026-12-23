@@ -1,0 +1,242 @@
+ :root{
+            --bg:#0E1217;
+            /* TEXT COLOR PALETTE */
+            --text:#E6EAEF;
+            --text-dim:#8A97A6;
+            --text-faint:#545F6E;
+            
+            /* BORDERS COLOR  */
+            --border:#202F3A;
+            --border-soft:#1E2630;
+            
+            /* FOR NAV BAR */
+            --panel:#151B22;
+            --panel-raised:#1A222B;
+            
+            /* NODES AND STATUS */
+            --ok:#3DDC97;
+            --ok-dim:#1E4A3B;
+            --warn:#E8A33D;
+            --warn-dim:#4A3A16;
+            --crit:#E85D4A;
+            --crit-dim:#4A241E;
+            --accent:#5A8DEE;
+            --scan:rgb(50, 250, 50);
+
+            /* for fonts */
+            --mono: 'IBM Plex Mono ', monospace;
+            --sans: 'Space Grostesk', sans-serif;
+
+        }
+        *{box-sizing: border-box; margin: 0; padding: 0;}
+        body{
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .logo{
+            border: none;
+            width: 200px;
+            height: 100px;
+            margin-right: 250px;
+            }
+        ul{
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+            }
+        nav{
+            display: flex;
+            justify-content:space-evenly;
+            align-items: center;
+            gap: 100px;
+        }
+        a{text-decoration: none; color:var(--accent);}
+        a .active {
+            text-decoration: underline;
+            color: #5A8DEE;
+        }
+         .heading{
+            display: flex;
+            justify-content:space-evenly;
+            align-items: center;
+            margin-top: 15px;
+           
+           
+        }
+        h1{
+            display:flex;
+            justify-content:center;
+            align-items: center;
+            margin-right: 600px;
+           
+        }
+        .sub-text{
+            color: var(--text-dim);
+            font-family: var(--mono);
+        }
+        .btn{
+            background: var(--ok);
+            border: none;
+            height: 35px;
+            padding: 1px 2px;
+            font-size: 16px;
+        }
+        .btn:hover
+           { background: var(--accent);
+            border: none;
+            height: 35px;
+            padding: 1px 2px;
+            color: var(--text-faint);
+            font-size: 16px;
+            
+        }
+
+        .dropdowns{
+            display: flex;
+            justify-content:flex-start;
+            align-items: flex-start;
+            margin-top: 20px;
+            margin-left: 150px;
+            }
+
+            select{
+                background: var(--panel-raised);
+                border: 1px solid var(--border);
+                color: var(--text-dim);
+            }
+        .opt-buttons{
+             display: flex;
+            justify-content:flex-start;
+            align-items: flex-start;
+            margin-top: 20px;
+            margin-left: 150px;
+            gap: 25px;
+
+        }
+        button{
+            background: var(--panel-raised);
+            border: 1px solid var(--border);
+            color: var(--text-faint);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+        button:hover{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+
+         button.actif:hover{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--ok);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+         button.actif:focus{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--ok);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+         button.off:hover{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+        button.off:focus{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+         button.crit:hover:{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--crit);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+         button.crit:focus{
+            background: var(--panel-raised);
+            border: 1px solid var(--accent);
+            color: var(--crit);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500 ;
+}
+
+ table{
+        border-collapse: collapse;
+    }
+    thead{
+        background: var(--panel);
+    }
+    th{
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-faint);
+        padding: 9px 35px;
+         border-bottom: 1px solid var(--border);
+    }
+    td{
+        position: relative;
+         padding: 9px 35px;
+         font-size: 11px;
+         font-weight: 500;
+         border-bottom: 1px solid var(--border-soft);
+    }
+    td.status::before{
+        content: "";
+        background: var(--ok);
+        position: absolute;
+        top: 15px;
+        left: 20px;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+    }
+    td.status.crit::before{
+        content: "";
+        background: var(--crit);
+        position: absolute;
+        top: 15px;
+        left: 20px;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+    }
+    
+
+
+    .table-info{
+            margin-top: 20px;
+            
+           
+           
+        }
+        .panel{ background: transparent;
+            border: 1px solid var(--border-soft);
+           width:fit-content;
+           justify-content: center;
+           align-items: center;
+           margin-left: auto;
+           margin-right: auto;
+        }
+       
